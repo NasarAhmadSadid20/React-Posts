@@ -1,0 +1,220 @@
+/* =====================================
+   GLOBAL FIX
+===================================== */
+*{
+  box-sizing: border-box;
+}
+
+/* =====================================
+   BOOTSTRAP OVERRIDE
+===================================== */
+.row{
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.col-4{
+  flex: 0 0 auto;
+}
+
+/* =====================================
+   NAVBAR - ONE LINE RESPONSIVE
+===================================== */
+.navbar-container{
+  width: 100%;
+}
+
+.navbar-container .container{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.navbar ul{
+  display: flex;
+  gap: 20px;
+  flex-wrap: nowrap;
+}
+
+.navbar .nav-link{
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+.hero-title{
+  max-width: 100%;
+  padding-left: 10px;
+  padding-right: 10px;
+  text-align: center;
+}
+
+.hero-desc{
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* =====================================
+   ABOUT SECTION
+===================================== */
+.about-img{
+  max-width: 100%;
+  height: auto;
+}
+
+.about .info{
+  word-wrap: break-word;
+}
+
+/* =====================================
+   SERVICES + BLOG RESPONSIVE
+===================================== */
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 576px){
+
+  /* Navbar */
+  .logo{
+    font-size: 1.2rem;
+  }
+
+  .navbar ul{
+    gap: 10px;
+  }
+
+  .navbar .nav-link{
+    padding: 5px;
+    font-size: 0.8rem;
+  }
+
+  /* Hero */
+  .hero-title{
+    font-size: 2rem;
+    padding-top: 200px;
+  }
+
+  .hero-desc{
+    font-size: 0.9rem;
+  }
+
+  /* About */
+  .about .info{
+    padding: 10px 20px;
+  }
+
+  /* Cards */
+  .col-4{
+    width: 100% !important;
+  }
+
+  /* Header background fix */
+  header{
+    background-attachment: scroll;
+  }
+}
+
+/* ---------- TABLET ---------- */
+@media (min-width: 576px) and (max-width: 992px){
+
+  .hero-title{
+    font-size: 2.6rem;
+    padding-top: 260px;
+  }
+
+  .about .info{
+    padding: 10px 40px;
+  }
+
+  .col-4{
+    width: 50% !important;
+  }
+}
+
+/* ---------- DESKTOP ---------- */
+@media (min-width: 992px){
+
+  .col-4{
+    width: 33.3333% !important;
+  }
+}
+
+/* ================= HAMBURGER NAVBAR ================= */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  z-index: 1001;
+}
+
+.hamburger .line {
+  width: 25px;
+  height: 3px;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+/* فعال شدن Hamburger به ضرب */
+.hamburger.active .line1 {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.active .line2 {
+  opacity: 0;
+}
+.hamburger.active .line3 {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ================= MOBILE MENU ================= */
+@media (max-width: 768px){
+  .hamburger{
+    display: flex;
+  }
+
+  .navbar {
+    position: fixed;
+    top: 0;
+    right: -250px; /* منو خارج از صفحه */
+    width: 200px;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 70px;
+    transition: right 0.3s ease;
+    z-index: 1000;
+  }
+
+  .navbar.active {
+    right: 0;
+  }
+
+  .navbar ul{
+    flex-direction: column;
+    gap: 15px;
+    padding-left: 15px;
+  }
+
+  .navbar .nav-link{
+    font-size: 1rem;
+    color: #fff;
+  }
+}
+/* ================= MOBILE LOGO + HAMBURGER PADDING ================= */
+@media (max-width: 768px){
+  .navbar-container .container {
+    padding: 0 15px; /* فاصله از لبه‌ها */
+  }
+
+  .logo {
+    margin-left: 5px; /* کمی فاصله لوگو از چپ */
+  }
+
+  .hamburger {
+    margin-right: 5px; /* کمی فاصله آیکن از راست */
+  }
+}
+
